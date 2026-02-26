@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0rem;
+    /* Minecraft dark theme tokens - OKLCH L C H */
+    --background: 0.13 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.18 0 0;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.55 0.17 145;
+    --primary-foreground: 0.97 0 0;
+    --secondary: 0.24 0 0;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.67 0 0;
+    --accent: 0.72 0.18 85;
+    --accent-foreground: 0.13 0 0;
+    --destructive: 0.42 0.18 25;
+    --destructive-foreground: 0.97 0 0;
+    --border: 0.33 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.55 0.17 145;
+    --chart-1: 0.55 0.17 145;
+    --chart-2: 0.72 0.18 85;
+    --chart-3: 0.42 0.18 25;
+    --chart-4: 0.55 0.15 220;
+    --chart-5: 0.45 0.15 300;
+    --sidebar: 0.08 0 0;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.55 0.17 145;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.28 0 0;
+    --sidebar-ring: 0.55 0.17 145;
+
+    /* Minecraft custom tokens */
+    --mc-green: #44aa44;
+    --mc-green-hover: #2ecc71;
+    --mc-red: #aa4444;
+    --mc-red-hover: #cc2222;
+    --mc-gold: #ffaa00;
+    --mc-dark: #1a1a1a;
+    --mc-darker: #0a0a0a;
+    --mc-medium: #2d2d2d;
+    --mc-light: #3d3d3d;
+    --mc-obsidian: #0a0a0a;
+    --mc-text: #ffffff;
+    --mc-text-muted: #aaaaaa;
+    --mc-blue: #5555dd;
+  }
+
+  * {
+    @apply border-border;
+    font-family: 'Press Start 2P', monospace !important;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--mc-dark);
+    color: var(--mc-text);
+    font-family: 'Press Start 2P', monospace !important;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--mc-darker);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+    border: 2px solid var(--mc-darker);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--mc-green);
+  }
+}
+
+@layer components {
+  .mc-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 3px solid;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.1s;
+    box-shadow: inset -4px -4px 0px rgba(0,0,0,0.4), inset 4px 4px 0px rgba(255,255,255,0.2);
+    border-radius: 0 !important;
+    font-family: 'Press Start 2P', monospace !important;
+    font-size: 10px;
+    text-decoration: none;
+  }
+  .mc-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+  }
+  .mc-btn:active {
+    transform: translateY(2px);
+    box-shadow: inset 4px 4px 0px rgba(0,0,0,0.4);
+  }
+
+  .mc-btn-green {
+    background-color: var(--mc-green);
+    border-color: var(--mc-green-hover);
+    color: #fff;
+  }
+  .mc-btn-green:hover {
+    background-color: var(--mc-green-hover);
+  }
+
+  .mc-btn-red {
+    background-color: var(--mc-red);
+    border-color: var(--mc-red-hover);
+    color: #fff;
+  }
+  .mc-btn-red:hover {
+    background-color: var(--mc-red-hover);
+  }
+
+  .mc-btn-gold {
+    background-color: var(--mc-gold);
+    border-color: #cc8800;
+    color: #000;
+  }
+  .mc-btn-gold:hover {
+    background-color: #ffcc00;
+  }
+
+  .mc-btn-blue {
+    background-color: var(--mc-blue);
+    border-color: #7777ff;
+    color: #fff;
+  }
+  .mc-btn-blue:hover {
+    background-color: #7777ff;
+  }
+
+  .mc-btn-sm {
+    padding: 6px 12px;
+    font-size: 8px;
+  }
+
+  .mc-input {
+    background-color: var(--mc-dark);
+    border: 3px solid #555;
+    color: #fff;
+    padding: 12px;
+    font-family: 'Press Start 2P', monospace !important;
+    font-size: 10px;
+    width: 100%;
+    outline: none;
+    border-radius: 0 !important;
+    transition: border-color 0.15s;
+  }
+  .mc-input:focus {
+    border-color: var(--mc-green);
+  }
+  .mc-input.error {
+    border-color: var(--mc-red);
+  }
+  .mc-input::placeholder {
+    color: #666;
+  }
+
+  .mc-label {
+    color: var(--mc-gold);
+    font-size: 10px;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Press Start 2P', monospace !important;
+  }
+
+  .mc-box {
+    background-color: var(--mc-medium);
+    border: 4px solid #555;
+    padding: 24px;
+    box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3), inset 3px 3px 0 rgba(255,255,255,0.05);
+  }
+
+  .mc-chest {
+    background-color: var(--mc-medium);
+    border: 6px solid #888;
+    padding: 32px;
+    box-shadow: 6px 6px 0 #000, inset 2px 2px 0 #aaa, inset -2px -2px 0 #333;
+  }
+
+  .glow-green {
+    text-shadow: 0 0 10px var(--mc-green), 0 0 20px var(--mc-green), 4px 4px 0 #000;
+  }
+
+  .glow-gold {
+    text-shadow: 0 0 10px var(--mc-gold), 2px 2px 0 #000;
+  }
+
+  .mc-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8px;
+    min-width: 600px;
+  }
+
+  .mc-table th {
+    background-color: var(--mc-darker);
+    color: var(--mc-gold);
+    padding: 10px 12px;
+    text-align: left;
+    border: 2px solid #444;
+    white-space: nowrap;
+  }
+
+  .mc-table td {
+    padding: 8px 12px;
+    border: 1px solid #333;
+    color: #ddd;
+    vertical-align: top;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mc-table tr:nth-child(even) td {
+    background-color: #222;
+  }
+  .mc-table tr:nth-child(odd) td {
+    background-color: var(--mc-medium);
+  }
+
+  .mc-badge-pending {
+    background-color: #aa8800;
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 7px;
+    border: 1px solid #cc9900;
+  }
+  .mc-badge-verified {
+    background-color: #226622;
+    color: #aaffaa;
+    padding: 3px 8px;
+    font-size: 7px;
+    border: 1px solid var(--mc-green);
+  }
+  .mc-badge-rejected {
+    background-color: #662222;
+    color: #ffaaaa;
+    padding: 3px 8px;
+    font-size: 7px;
+    border: 1px solid var(--mc-red);
+  }
+
+  .mc-stat-box {
+    background-color: var(--mc-medium);
+    border: 4px solid #555;
+    padding: 24px;
+    text-align: center;
+    box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3);
+  }
+
+  .mc-section-header {
+    color: var(--mc-gold);
+    font-size: 12px;
+    border-bottom: 3px solid var(--mc-gold);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+}
+
+/* Floating block animations */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-40px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(-80px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--mc-green), 0 0 20px var(--mc-green);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--mc-green), 0 0 40px var(--mc-green), 0 0 60px var(--mc-green);
+  }
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px var(--mc-green), 0 0 20px var(--mc-green), 4px 4px 0 #000;
+  }
+  50% {
+    text-shadow: 0 0 20px var(--mc-green), 0 0 40px var(--mc-green), 0 0 60px var(--mc-green), 4px 4px 0 #000;
+  }
+}
+
+.floating-block {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  animation: floatBounce infinite;
+  image-rendering: pixelated;
+  border: 2px solid rgba(0,0,0,0.3);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-btn-green {
+  animation: glowPulse 2s infinite;
+}
+
+.text-animate-glow {
+  animation: textGlow 2s infinite;
+}
+
+select.mc-input option {
+  background-color: var(--mc-dark);
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+}
+
+textarea.mc-input {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Nav active link */
+.nav-link-active {
+  color: var(--mc-green) !important;
+}
+
+/* ===================== */
+/* Floating drift blocks */
+/* ===================== */
+@keyframes floatDrift {
+  0%   { transform: translateX(0) translateY(0) rotate(0deg); opacity: 0.5; }
+  25%  { transform: translateX(20px) translateY(-30px) rotate(90deg); opacity: 0.8; }
+  50%  { transform: translateX(-10px) translateY(-60px) rotate(180deg); opacity: 1; }
+  75%  { transform: translateX(15px) translateY(-40px) rotate(270deg); opacity: 0.7; }
+  100% { transform: translateX(0) translateY(0) rotate(360deg); opacity: 0.5; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+
+.floating-block-drift {
+  position: absolute;
+  animation: floatDrift infinite;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
+  border: 3px solid;
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.2), inset -2px -2px 0 rgba(0,0,0,0.4);
+}
+
+.pulse-dot {
+  animation: pulseDot 1.2s infinite;
+}
+
+.bounce-down {
+  animation: bounceDown 1.4s ease-in-out infinite;
+}
+
+/* Feature card hover lift */
+.feature-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(68,170,68,0.3);
+}
